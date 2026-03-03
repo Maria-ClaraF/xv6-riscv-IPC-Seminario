@@ -97,6 +97,7 @@ pipewrite(struct pipe *pi, uint64 addr, int n)
     }
   }
   wakeup(&pi->nread);
+  printf("\n[AVISO] Buffer do Pipe lotou! Processo %d bloqueado.\n", pr->pid);
   release(&pi->lock);
 
   return i;
